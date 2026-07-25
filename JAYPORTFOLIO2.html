@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>/jay-zalsos — portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+<div class="scanlines"></div>
+<div class="vignette"></div>
+
+<!-- BOOT SCREEN -->
+<div id="boot">
+  <div id="boot-log"></div>
+  <button id="skip-boot">skip [enter]</button>
+</div>
+
+<!-- NAV -->
+<header>
+  <div class="nav-wrap">
+    <div class="logo"><span class="dot"></span> JAY E-PORTFOLIO</div>
+    <nav>
+      <button class="navbtn" data-go="objective">objective</button>
+      <button class="navbtn" data-go="education">education</button>
+      <button class="navbtn" data-go="experience">experience</button>
+      <button class="navbtn" data-go="skills">skills</button>
+      <button class="navbtn" data-go="achievements">achievements</button>
+      <button class="navbtn" data-go="contact">contact</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-grid">
+      <div class="term hero-term">
+        <div class="term-bar"><span class="tl b1"></span><span class="tl b2"></span><span class="tl b3"></span><span class="path">SUMMARY INFORMATION — jay-zalsos — 80x24</span></div>
+        <div class="term-body">
+          <div class="type-line"><span class="prompt">SUMMARY INFORMATION</span>:<span class="prompt2">~</span>$ <span id="typed-cmd"></span></div>
+          <div id="hero-output" style="opacity:0;">
+            <div class="output-name">JAY JR. S. ZALSOS</div>
+            <div class="output-role">Mobile Application &amp; Web Development student <span class="accent">// STI College Iligan</span></div>
+            <div class="tagline">Entry-level dev &amp; multimedia builder looking to bring programming, computer‑system servicing, networking and content‑creation skills to a team that ships things. Status: <span style="color:var(--green)">OPEN_TO_WORK</span><span class="blink-cursor"></span></div>
+            <div class="contact-row">
+              <span class="chip">📍 Purok 15, Palao, Iligan City, Lanao del Norte 9200</span>
+              <span class="chip">📞 0970-914-5095</span>
+              <span class="chip">✉ zalsosjay123@gmail.com</span>
+            </div>
+            <div class="cta-row">
+              <button class="btn primary" onclick="openModal()">$ ./hire_me.</button>
+              <button class="btn" onclick="window.print()">$ downloadsoftcopy_website</button>
+              <a class="btn" href="assets/resume.pdf" download="Jay_Zalsos_Resume.pdf">$ download_resume</a>
+              <a class="btn ghost" href="assets/resume.pdf" target="_blank" rel="noopener">$ open_resume.pdf</a>
+              <button class="btn ghost" data-go="skills">$ skills/</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="term photo-card">
+        <div class="term-bar"><span class="tl b1"></span><span class="tl b2"></span><span class="tl b3"></span><span class="path">id 2x2 scan.jpg</span></div>
+        <div class="photo-frame">
+          <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+          <img src="assets/profile.jpg" alt="Jay Zalsos profile photo">
+        </div>
+        <div class="scan-status">✔ IDENTITY VERIFIED &nbsp;|&nbsp; ROLE: Aspiring Developer &nbsp;|&nbsp; CLEARANCE: Entry-Level</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OBJECTIVE -->
+  <section id="objective">
+    <div class="eyebrow">objective.txt</div>
+    <h2 class="sec-title">01 <span>Objective</span></h2>
+    <div class="term">
+      <div class="term-bar"><span class="tl b1"></span><span class="tl b2"></span><span class="tl b3"></span><span class="path">~/objective.txt</span></div>
+      <div class="term-body objective-body">
+        To obtain an <span class="highlight">entry-level position</span> where I can apply my knowledge in
+        <span class="highlight">programming, web and mobile application development, computer system servicing,
+        networking, and multimedia production</span> while contributing to organizational success.
+        I am eager to continuously learn, develop my technical skills, and grow professionally in a dynamic work environment.
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="eyebrow">education.txt</div>
+    <h2 class="sec-title">02 <span>Education</span></h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-head"><span class="tl-year">2024 — 2026</span><span class="tl-school">STI College Iligan</span></div>
+        <div class="tl-track">Mobile Application and Web Development (MAWD)</div>
+        <ul class="tl-list">
+          <li>Consistent With Honor (91%) — SHS 11</li>
+          <li>Consistent With Honor (92%) — SHS 12</li>
+          <li>Outstanding Performance in Practical Research — <b style="color:var(--text)">"STI Pathfinder"</b> 3D Campus App Navigation</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-head"><span class="tl-year">2021 — 2024</span><span class="tl-school">Iligan City National High School (Palao Annex)</span></div>
+        <ul class="tl-list">
+          <li>Consistent With Honor (91%) — 2022–2023</li>
+          <li>Outstanding Performance in Technical Vocational Education (TLE–ICT) — 2023–2024</li>
+          <li>Best in Computer System Servicing (CSS) — 2023–2024</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="eyebrow">experience.txt</div>
+    <h2 class="sec-title">03 <span>Work Experience</span></h2>
+    <div class="log">
+      <div class="log-row">
+        <div class="log-tag">[INTERN]</div>
+        <div class="log-desc"><b>Internship — CDIIS &amp; Digital Creatives Hub Iligan (DCHI)</b><br>Completed internship at the Center for Digital Iligan, Innovation and Sustainability (CDIIS) and Digital Creatives Hub Iligan (DCHI).</div>
+      </div>
+      <div class="log-row">
+        <div class="log-tag">[CONTENT]</div>
+        <div class="log-desc"><b>Content Creator — Facebook Gaming</b><br>Produced and published gaming content for an online audience.</div>
+      </div>
+      <div class="log-row">
+        <div class="log-tag">[MOD]</div>
+        <div class="log-desc"><b>MLBB Assistant Moderator — Discord</b><br>Helped moderate and manage a Mobile Legends: Bang Bang Discord community.</div>
+      </div>
+      <div class="log-row">
+        <div class="log-tag">[STREAM]</div>
+        <div class="log-desc"><b>MIL Streamer &amp; MLBB Influencer</b><br>Ran livestreams and audience-facing content as an MLBB influencer.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="eyebrow">skills.txt</div>
+    <h2 class="sec-title">04 <span>Skills</span> <span style="font-size:12px;color:var(--muted);font-weight:400;">— click to expand</span></h2>
+    <div class="skill-grid" id="skill-grid">
+      <!-- injected by script.js -->
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements">
+    <div class="eyebrow">achievements.txt</div>
+    <h2 class="sec-title">05 <span>Extra-Curricular &amp; Achievements</span></h2>
+    <div class="ach-grid">
+      <div class="ach-card"><div class="ach-icon">🏆</div><div class="ach-title">CodeFest — 1st Place</div><div class="ach-sub">Local Level, 2024–2025</div></div>
+      <div class="ach-card"><div class="ach-icon">🏆</div><div class="ach-title">CodeFest — 1st Place</div><div class="ach-sub">Local Level, 2025–2026</div></div>
+      <div class="ach-card"><div class="ach-icon">🔬</div><div class="ach-title">District Science &amp; Technology Fair</div><div class="ach-sub">Participant, ICNHS Palao Annex, 2023</div></div>
+      <div class="ach-card"><div class="ach-icon">🛠</div><div class="ach-title">Tech Support Volunteer</div><div class="ach-sub">ICNHS Palao Annex</div></div>
+      <div class="ach-card"><div class="ach-icon">🎬</div><div class="ach-title">Brand Ambassador — Editing Lead</div><div class="ach-sub">STI College Iligan</div></div>
+      <div class="ach-card"><div class="ach-icon">🧭</div><div class="ach-title">Colossus Club — PIO</div><div class="ach-sub">STI College Iligan</div></div>
+      <div class="ach-card"><div class="ach-icon">💻</div><div class="ach-title">Iligan City DigiWorkExpo</div><div class="ach-sub">Participant, 2025</div></div>
+      <div class="ach-card"><div class="ach-icon">🤖</div><div class="ach-title">Hour of AI &amp; Fundamentals</div><div class="ach-sub">Participant, 2026</div></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="eyebrow">DIRECT EMAIL</div>
+    <h2 class="sec-title">06 <span>Let's Connect</span></h2>
+    <div class="contact-grid">
+      <div class="term">
+        <div class="term-bar"><span class="tl b1"></span><span class="tl b2"></span><span class="tl b3"></span><span class="path">compose_message.sh</span></div>
+        <div class="term-body">
+          <form id="hire-form" onsubmit="return handleForm(event)">
+            <div class="field"><label>company / recruiter</label><input required placeholder="e.g. Acme Technologies"></div>
+            <div class="field"><label>email</label><input required type="email" placeholder="acme@company.com"></div>
+            <div class="field"><label>message</label><textarea rows="4" placeholder="We'd like to talk about an opportunity..."></textarea></div>
+            <button class="btn primary" type="submit" style="width:100%;">$ send --to=Jay</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="term">
+        <div class="term-bar"><span class="tl b1"></span><span class="tl b2"></span><span class="tl b3"></span><span class="path">contact_info.json</span></div>
+        <div class="term-body">
+          <div class="field"><label>Direct Contact</label>
+            <div class="ref-box">
+              📍 <b>Address:</b> Purok 15, Palao, Iligan City, Lanao del Norte 9200<br>
+              📞 <b>Phone:</b> 0970-914-5095<br>
+              ✉ <b>Email:</b> zalsosjay123@gmail.com
+            </div>
+          </div>
+          <div class="cta-row" style="margin:14px 0 20px;">
+            <button class="btn" onclick="copyEmail()">$ copy --email</button>
+            <span class="copied-msg" id="copied-msg">✔ copied to clipboard</span>
+          </div>
+          <div class="field"><label>Reference</label>
+            <div class="ref-box">
+              <b>Christine Baja Resurreccion</b><br>
+              ICT Specialist / Teacher, PNHS<br>
+              resurreccion.palaoannex@gmail.com<br>
+              0985-344-3147
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Jay Zalsos — built with HTML / CSS / JS, no frameworks harmed in the making of this page.<br>
+  type <span style="color:var(--cyan)">help</span> in the console below to explore.
+</footer>
+
+<!-- COMMAND CONSOLE -->
+<div id="console-wrap">
+  <div id="console-out"></div>
+  <div class="console-inputrow">
+    <span class="p">guest@jay-zalsos:~$</span>
+    <input id="cmd" autocomplete="off" placeholder="type 'help' and press enter…">
+    <span class="console-hint">try: experience · skills · hire</span>
+  </div>
+</div>
+
+<!-- HIRE MODAL -->
+<div id="modal-overlay" onclick="if(event.target===this) closeModal()">
+  <div class="term modal">
+    <div class="term-bar">
+      <span class="tl b1"></span><span class="tl b2"></span><span class="tl b3"></span>
+      <span class="path">hire_me. — running</span>
+      <button class="modal-close" style="margin-left:auto;" onclick="closeModal()">✕</button>
+    </div>
+    <div class="term-body">
+      <div><span class="prompt">$</span> ./hire_me.</div>
+      <div style="margin-top:10px; color:var(--green);">&gt; scanning... done</div>
+      <div style="color:var(--green);">&gt; skills matched: programming, web/app dev, CSS &amp; networking, multimedia</div>
+      <div style="color:var(--green);">&gt; availability: OPEN</div>
+      <div style="margin-top:14px;">Reach out directly and let's talk:</div>
+      <div class="ref-box" style="margin-top:10px;">
+        ✉ zalsosjay123@gmail.com<br>
+        📞 0970-914-5095
+      </div>
+      <div class="cta-row" style="margin-top:16px;">
+        <a class="btn primary" style="text-decoration:none; display:inline-block;" href="mailto:zalsosjay123@gmail.com?subject=Job%20Opportunity%20for%20Jay%20Zalsos">$ mailto --send</a>
+        <button class="btn ghost" onclick="closeModal()">$ exit</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
